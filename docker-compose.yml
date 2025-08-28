@@ -1,0 +1,17 @@
+services:
+  xpress.webapi:
+    image: ${DOCKER_REGISTRY-}xpresswebapi
+    build:
+      context: .
+      dockerfile: Xpress.WebApi/Dockerfile
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: demodb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres 
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./.containers/pgdata:/var/lib/postgresql/data
